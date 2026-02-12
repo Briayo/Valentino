@@ -1,0 +1,12 @@
+# Secret variables
+.env
+
+# Dependencies
+node_modules/
+
+# Build folders (for React/Vite)
+dist/
+build/
+
+# OS specific files
+.DS_Store
