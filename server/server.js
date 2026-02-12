@@ -25,18 +25,15 @@ app.use(cors({
 
 app.use(express.json());
 
-// -----------------------
-// Rate Limiter: 5 minutes per IP for /doc/submit
-// -----------------------
 const diagnosisLimiter = rateLimit({
-  windowMs: 5 * 60 * 1000, // 5 minutes
-  max: 1, // only 1 request per IP
-  message: {
-    error: "Slow down! You can only get a new diagnosis once every 5 minutes.",
-  },
-  standardHeaders: true,
-  legacyHeaders: false,
-});
+    windowMs: 1 * 60 * 1000, // Lowered to 1 minute for testing
+    max: 5,                  // Allow 5 attempts per minute
+    message: {
+      error: "Slow down! Dr. Cupid needs a breather.",
+    },
+    standardHeaders: true,
+    legacyHeaders: false,
+  });
 
 // Apply limiter only to the diagnosis submit route
 app.use('/api/doc/submit', diagnosisLimiter);

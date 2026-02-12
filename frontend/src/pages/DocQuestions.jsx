@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Activity } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Activity, AlertCircle } from 'lucide-react'
 import api from '../services/api'
 
 const QUESTIONS = [
@@ -20,9 +20,20 @@ export default function DocQuestions() {
   const nav = useNavigate()
   
   const [currentStep, setCurrentStep] = useState(0)
-  const [answers, setAnswers] = useState(Array(8).fill('')) // Fixed array length to match QUESTIONS
+  const [answers, setAnswers] = useState(Array(8).fill('')) 
   const [doctorType, setDoctorType] = useState('normal') 
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // Redirect if someone enters questions without filling the landing form (name/gender)
+  if (!state?.name) {
+    return (
+      <div className="h-screen flex flex-col items-center justify-center bg-rose-50 p-6 text-center">
+        <AlertCircle size={48} className="text-red-500 mb-4" />
+        <p className="text-slate-600 mb-4">Patient records missing. Please start from the entrance.</p>
+        <button onClick={() => nav('/')} className="bg-red-600 text-white px-6 py-2 rounded-lg font-bold">Go Back</button>
+      </div>
+    )
+  }
 
   const progress = ((currentStep + 1) / QUESTIONS.length) * 100
 
@@ -39,9 +50,17 @@ export default function DocQuestions() {
         answers: formattedAnswers,
         doctorType
       })
+      
       nav('/doc/result', { state: res.data })
     } catch (error) {
       console.error("Diagnosis failed:", error)
+      
+      // ✅ Handle 429 (Rate Limit) or 500 (API/DB Error) messages
+      const errorMsg = error.response?.data?.error || 
+                       error.response?.data?.message || 
+                       "Network Error: The clinic is under maintenance. Please try again later."
+      
+      alert(errorMsg) // Simple alert for the 429 "Slow down" message
       setIsSubmitting(false)
     }
   }
@@ -86,6 +105,7 @@ export default function DocQuestions() {
                   {['Gentle', 'Normal', 'Savage'].map((type) => (
                     <button
                       key={type}
+                      type="button"
                       onClick={() => setDoctorType(type.toLowerCase())}
                       className={`p-4 rounded-xl border-2 font-bold transition-all ${
                         doctorType === type.toLowerCase() 
@@ -105,8 +125,9 @@ export default function DocQuestions() {
         {/* Controls */}
         <div className="flex gap-4">
           <button 
+            type="button"
             onClick={() => setCurrentStep(prev => prev - 1)}
-            disabled={currentStep === 0}
+            disabled={currentStep === 0 || isSubmitting}
             className={`p-4 rounded-xl border border-slate-200 ${currentStep === 0 ? 'invisible' : 'bg-white text-slate-600'}`}
           >
             <ChevronLeft size={24} />
@@ -114,6 +135,7 @@ export default function DocQuestions() {
 
           {currentStep === QUESTIONS.length - 1 ? (
             <button 
+              type="button"
               onClick={submit}
               disabled={isSubmitting}
               className="flex-1 bg-red-700 text-white p-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-xl hover:bg-red-800 disabled:opacity-70 transition-all"
@@ -126,6 +148,7 @@ export default function DocQuestions() {
             </button>
           ) : (
             <button 
+              type="button"
               onClick={() => setCurrentStep(prev => prev + 1)}
               disabled={!answers[currentStep]}
               className="flex-1 bg-slate-900 text-white p-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-black disabled:opacity-50 transition-all"
