@@ -24,11 +24,12 @@ export const processDiagnosis = async (req, res) => {
   console.log("🚀 Processing Diagnosis for:", name);
 
   try {
-    // 🔥 Build structured psychological report
+    // 🔥 NEW: Map the array from frontend back to the keys your prompt expects
     const formattedHistory = Object.keys(QUESTION_BANK)
       .map((key, index) => {
         const questionText = QUESTION_BANK[key];
-        const answerText = answers?.[key] || "No response provided";
+        // Since answers is an array from the frontend, we access by index
+        const answerText = answers?.[index]?.answer || "No response provided";
 
         return `
 ${index + 1}. ${questionText}
@@ -47,8 +48,8 @@ Psychological Lens: ${
       })
       .join("\n");
 
-    // Determine roast intensity dynamically
-    const consultantChoice = answers?.consultant?.toLowerCase() || "";
+    // Determine roast intensity dynamically from the last answer in the array
+    const consultantChoice = answers?.[7]?.answer?.toLowerCase() || "";
     let roastTone = "balanced";
     if (consultantChoice.includes("savage")) roastTone = "savage";
     if (consultantChoice.includes("gentle")) roastTone = "gentle";
@@ -100,7 +101,7 @@ Tone Guidance:
 - If tone is "chaotic" → dramatic Lagos therapist energy.
 
 Rules:
-- 4–5 sentences.
+- 4–6 sentences.
 - Analyze behavioural patterns holistically.
 - Do NOT restate answers directly.
 - Subtly reference tendencies.
@@ -164,17 +165,10 @@ No commentary.
       roast: `${name}, even advanced AI needed a small emotional break after reviewing your love history. Reduce emotional overspending and stop investing in people that have not submitted application form. Happy Valentine — may your next attachment be emotionally solvent.`
     };
 
-    const savedFallback = await Diagnosis.create({
-      name,
-      gender,
-      ...fallback
-    });
-
-    return res.json(savedFallback);
+    return res.json(fallback);
   }
 };
 
-// Required by routes
 export const getStats = async (req, res) => {
   try {
     const count = await Diagnosis.countDocuments();
