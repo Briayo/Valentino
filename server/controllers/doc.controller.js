@@ -101,14 +101,14 @@ Tone Guidance:
 - If tone is "chaotic" → dramatic Lagos therapist energy.
 
 Rules:
-- 4–6 sentences.
+- 4–5 sentences.
 - Analyze behavioural patterns holistically.
-- Do NOT restate answers directly.
+- Do NOT restate answers directly rather roast in a direction that subtly hints at the answers supplied.
 - Subtly reference tendencies.
 - Add light Nigerian flavor (Pidgin touches allowed).
 - No vulgarity.
 - No appearance insults.
-- End with a short Valentine greeting tailored to their personality.
+- End with an extra sentence of a short Valentine greeting tailored to their personality.
 
 ========================
 
