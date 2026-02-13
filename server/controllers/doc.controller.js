@@ -102,8 +102,8 @@ Tone Guidance:
 
 Rules:
 - 4–5 sentences.
-- Analyze behavioural patterns holistically.
-- Do NOT restate answers directly rather roast in a direction that subtly hints at the answers supplied.
+- Think as deeply and skilled as possible, be on your best form.
+- Do NOT restate answers directly, rather make a roast diagnosis in a direction that subtly hints at the answers supplied.
 - Subtly reference tendencies.
 - Add light Nigerian flavor (Pidgin touches allowed).
 - No vulgarity.
